@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davinsky Fotografía | Fotografía para preservar la memoria · CDMX</title>
+  <meta name="description" content="Fotografía social en Ciudad de México. Preservamos tus recuerdos de bodas, bautizos y cumpleaños con impresiones de carbón que duran 1000 años y M-Disc." />
+  <meta property="og:title" content="Davinsky Fotografía | Momentos que duran para siempre" />
+  <meta property="og:description" content="Fotografía para preservar la memoria y los momentos más importantes de tu historia." />
+  <meta property="og:image" content="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600833/P%C3%A1gina_1_de_k_a_xfikks.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600832/Blanco_qtr4e1.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- META PIXEL: pega aquí tu código de Meta Pixel -->
+  <!-- GOOGLE TAG: pega aquí tu Google Tag -->
+  <!-- TIKTOK PIXEL: pega aquí tu TikTok Pixel -->
+
+  <style>
+    :root {
+      --violet: #2f007c;
+      --dark: #292929;
+      --light: #f1f1f1;
+      --white: #ffffff;
+      --violet-dim: rgba(47, 0, 124, 0.08);
+      --serif: 'Cormorant Garamond', serif;
+      --sans: 'Jost', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 32px;
+      background: rgba(241,241,241,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(47,0,124,0.08);
+    }
+    .nav-logo img {
+      height: 36px;
+      display: block;
+      filter: brightness(0) saturate(100%) invert(8%) sepia(97%) saturate(7479%) hue-rotate(267deg) brightness(65%) contrast(136%);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--violet);
+      border: none;
+      padding: 10px 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #3d009e; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600833/P%C3%A1gina_1_de_k_a_xuoyxe.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.38);
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(47,0,124,0.25) 0%, rgba(41,41,41,0.6) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+    }
+    .hero-eyebrow {
+      font-family: var(--sans);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 7vw, 80px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 28px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: #c8a8ff;
+    }
+    .hero-sub {
+      font-family: var(--sans);
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto 48px;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--violet);
+      padding: 18px 48px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #3d009e; transform: translateY(-1px); }
+    .hero-microcopy {
+      margin-top: 16px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.05em;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.3);
+      animation: scrollDown 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0%,100% { transform: scaleY(1); opacity: 0.3; }
+      50% { transform: scaleY(0.5); opacity: 0.7; }
+    }
+
+    /* ─── SECTIONS BASE ─── */
+    section { padding: 96px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 24px;
+    }
+    .section-title em { font-style: italic; color: var(--violet); }
+
+    /* ─── PROBLEMA ─── */
+    #problema {
+      background: var(--white);
+    }
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .problema-text p {
+      font-size: 17px;
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .problema-text p strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+    .problema-img {
+      position: relative;
+    }
+    .problema-img img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .problema-accent {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: 80px;
+      height: 80px;
+      border: 1px solid var(--violet);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* ─── PROCESO ─── */
+    #proceso {
+      background: var(--dark);
+    }
+    #proceso .section-label { color: #c8a8ff; }
+    #proceso .section-title { color: var(--light); }
+    #proceso .section-title em { color: #c8a8ff; }
+    .proceso-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 64px;
+    }
+    .step {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 32px;
+    }
+    .step-num {
+      font-family: var(--serif);
+      font-size: 64px;
+      font-weight: 300;
+      color: rgba(200,168,255,0.2);
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .step h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--light);
+      margin-bottom: 12px;
+    }
+    .step p {
+      font-size: 14px;
+      color: rgba(241,241,241,0.55);
+      line-height: 1.8;
+    }
+
+    /* ─── PROMESA ─── */
+    #promesa {
+      background: var(--violet);
+      text-align: center;
+    }
+    #promesa .section-label { color: rgba(255,255,255,0.5); }
+    #promesa .section-title { color: var(--white); }
+    #promesa .section-title em { color: #c8a8ff; font-style: italic; }
+    .promesa-body {
+      font-size: 18px;
+      color: rgba(255,255,255,0.75);
+      max-width: 680px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+    }
+    .promesa-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .pill {
+      font-family: var(--sans);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 20px;
+    }
+
+    /* ─── PORTAFOLIO ─── */
+    #portafolio {
+      background: var(--light);
+    }
+    .port-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .port-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .port-item {
+      overflow: hidden;
+      position: relative;
+      background: #ddd;
+    }
+    .port-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .port-item:hover img { transform: scale(1.04); }
+    /* layout grid cells */
+    .pi-1 { grid-column: 1 / 7; grid-row: 1; aspect-ratio: 4/3; }
+    .pi-2 { grid-column: 7 / 10; grid-row: 1; aspect-ratio: 3/4; }
+    .pi-3 { grid-column: 10 / 13; grid-row: 1; aspect-ratio: 3/4; }
+    .pi-4 { grid-column: 1 / 5; grid-row: 2; aspect-ratio: 3/4; }
+    .pi-5 { grid-column: 5 / 9; grid-row: 2; aspect-ratio: 3/4; }
+    .pi-6 { grid-column: 9 / 13; grid-row: 2; aspect-ratio: 4/3; }
+    .pi-7 { grid-column: 1 / 5; grid-row: 3; aspect-ratio: 4/3; }
+    .pi-8 { grid-column: 5 / 9; grid-row: 3; aspect-ratio: 4/3; }
+    .pi-9 { grid-column: 9 / 13; grid-row: 3; aspect-ratio: 4/3; }
+
+    /* ─── SOBRE MÍ ─── */
+    #sobre {
+      background: var(--white);
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .sobre-img {
+      position: relative;
+    }
+    .sobre-img img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    .sobre-img::after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(47,0,124,0.15);
+      pointer-events: none;
+    }
+    .sobre-text .section-title { margin-top: 8px; }
+    .sobre-text p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+    .sobre-text p:last-of-type { margin-bottom: 0; }
+
+    /* ─── TESTIMONIOS ─── */
+    #testimonios {
+      background: var(--light);
+    }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .testi-card {
+      background: var(--white);
+      padding: 40px 32px;
+      border-top: 2px solid var(--violet);
+      position: relative;
+    }
+    .testi-quote {
+      font-family: var(--serif);
+      font-size: 72px;
+      font-weight: 300;
+      color: var(--violet);
+      opacity: 0.15;
+      position: absolute;
+      top: 16px;
+      left: 28px;
+      line-height: 1;
+    }
+    .testi-text {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .testi-author {
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+    .testi-event {
+      font-size: 12px;
+      color: #999;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CTA FINAL ─── */
+    #cta-final {
+      background: var(--dark);
+      text-align: center;
+      padding: 120px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-bg-text {
+      position: absolute;
+      font-family: var(--serif);
+      font-size: clamp(100px, 18vw, 220px);
+      font-weight: 300;
+      color: rgba(255,255,255,0.03);
+      white-space: nowrap;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    #cta-final .section-label { color: rgba(200,168,255,0.6); }
+    #cta-final .section-title { color: var(--white); }
+    #cta-final .section-title em { color: #c8a8ff; }
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(241,241,241,0.55);
+      max-width: 480px;
+      margin: 0 auto 48px;
+      line-height: 1.8;
+    }
+    .cta-microcopy {
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(241,241,241,0.35);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1a1a1a;
+      padding: 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer img { height: 28px; opacity: 0.5; filter: invert(1); }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.7); }
+    .footer-legal {
+      font-size: 11px;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .problema-grid, .sobre-grid { grid-template-columns: 1fr; gap: 40px; }
+      .proceso-steps { grid-template-columns: 1fr; gap: 32px; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .port-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .pi-1,.pi-2,.pi-3,.pi-4,.pi-5,.pi-6,.pi-7,.pi-8,.pi-9 {
+        grid-column: auto;
+        grid-row: auto;
+        aspect-ratio: 1;
+      }
+      .nav-links { display: none; }
+      .port-header { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      nav { padding: 16px 20px; }
+      section { padding: 64px 20px; }
+      .port-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FADE IN ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">
+      <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600833/LOGO_NUEVO_euhftf.png" alt="Davinsky Fotografía" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#sobre">Nosotros</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+    </ul>
+    <a class="nav-cta" href="#cta-final">Agenda tu cita</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Davinsky Fotografía · Ciudad de México</p>
+      <h1 class="hero-title">Fotografía para <em>preservar la memoria</em> y los momentos más importantes</h1>
+      <p class="hero-sub">Ciudad de México es una ciudad con miles de historias que preservar. ¿De verdad vas a dejar pasar los momentos más importantes de tu historia?</p>
+      <a class="btn-primary" href="#cta-final">Agenda tu cita gratuita</a>
+      <p class="hero-microcopy">Sin compromiso · Respondemos en menos de 24h</p>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section id="problema">
+    <div class="container problema-grid">
+      <div class="problema-text reveal">
+        <p class="section-label">El problema</p>
+        <h2 class="section-title">¿Cuántas fotos <em>ya perdiste</em> para siempre?</h2>
+        <p>Los momentos más importantes de nuestras vidas podemos vivirlos <strong>a través de la pantalla del celular</strong> o vivirlos plenamente, despreocupados, sabiendo que alguien está preservando ese gran momento con una calidad que perdure por siglos.</p>
+        <p>Cuántas veces perdemos el acceso a nuestras fotos en la nube: imágenes que <strong>jamás volveremos a vivir</strong>. Un recuerdo se valora distinto en una imagen impresa que te acompaña siempre.</p>
+        <p>¿Dónde tener almacenadas tus galerías digitales con la seguridad de que la información no se degrade? Conservar el recuerdo de cumpleaños, bautizos y bodas con la mayor calidad posible no es un lujo — <strong>es una necesidad</strong>.</p>
+      </div>
+      <div class="problema-img reveal" style="transition-delay:0.15s">
+        <div class="problema-accent"></div>
+        <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777603065/177A9111_owe4od.jpg" alt="Fotografía de evento social" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Cómo trabajamos</p>
+        <h2 class="section-title">Un proceso diseñado para <em>que el recuerdo dure</em></h2>
+      </div>
+      <div class="proceso-steps">
+        <div class="step reveal" style="transition-delay:0.1s">
+          <div class="step-num">01</div>
+          <h3>Captura con intención</h3>
+          <p>No solo documentamos lo que ocurre — buscamos la emoción real, los gestos sutiles, la atmósfera que define cada historia. Sabemos cuándo dirigir y cuándo desaparecer.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.2s">
+          <div class="step-num">02</div>
+          <h3>Impresión al carbón · 1,000 años</h3>
+          <p>Entregamos impresiones con tintas al carbón que duran 1,000 años bajo condiciones óptimas. No es papel fotográfico convencional — es un soporte pensado para la posteridad.</p>
+        </div>
+        <div class="step reveal" style="transition-delay:0.3s">
+          <div class="step-num">03</div>
+          <h3>Digital en M-Disc · Alta duración</h3>
+          <p>Conservamos en formatos digitales M-Disc de alta duración, reproducibles en cualquier DVD o Blu-ray. Tu galería digital con la seguridad de que la información no se degradará.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMESA -->
+  <section id="promesa">
+    <div class="container" style="text-align:center">
+      <div class="reveal">
+        <p class="section-label">Nuestra promesa</p>
+        <h2 class="section-title">Te ayudamos a conservar los recuerdos más importantes <em>para la posteridad</em></h2>
+        <p class="promesa-body">Con la mayor fidelidad que la tecnología actual nos ofrece. Porque lo importante no es solo lo que ocurre — es cómo se recuerda.</p>
+        <a class="btn-primary" href="#cta-final">Agenda tu cita gratuita</a>
+        <div class="promesa-pills">
+          <span class="pill">Bodas</span>
+          <span class="pill">Bautizos</span>
+          <span class="pill">Cumpleaños</span>
+          <span class="pill">Eventos sociales</span>
+          <span class="pill">Restauración fotográfica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTAFOLIO -->
+  <section id="portafolio">
+    <div class="container">
+      <div class="port-header reveal">
+        <div>
+          <p class="section-label">Portafolio</p>
+          <h2 class="section-title">Cada imagen,<br>una <em>colección de memorias</em></h2>
+        </div>
+      </div>
+      <div class="port-grid reveal" style="transition-delay:0.1s">
+        <div class="port-item pi-1">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777603065/177A9111_owe4od.jpg" alt="Foto de portafolio 1" loading="lazy" />
+        </div>
+        <div class="port-item pi-2">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777603065/177A9107_vjwlbh.jpg" alt="Foto de portafolio 2" loading="lazy" />
+        </div>
+        <div class="port-item pi-3">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777603056/177A9167_pdpqnf.jpg" alt="Foto de portafolio 3" loading="lazy" />
+        </div>
+        <div class="port-item pi-4">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600845/_MG_9080_z03crp.jpg" alt="Foto de portafolio 4" loading="lazy" />
+        </div>
+        <div class="port-item pi-5">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600849/_MG_9020_gwmn0u.jpg" alt="Foto de portafolio 5" loading="lazy" />
+        </div>
+        <div class="port-item pi-6">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600844/_MG_1764_fwb666.jpg" alt="Foto de portafolio 6" loading="lazy" />
+        </div>
+        <div class="port-item pi-7">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600843/_MG_1751_uiochm.jpg" alt="Foto de portafolio 7" loading="lazy" />
+        </div>
+        <div class="port-item pi-8">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600840/_MG_1758_iw1rw8.jpg" alt="Foto de portafolio 8" loading="lazy" />
+        </div>
+        <div class="port-item pi-9">
+          <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777603065/177A9107_vjwlbh.jpg" alt="Foto de portafolio 9" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-img reveal">
+        <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600853/IMG_20250205_113953_w8xzmm.jpg" alt="Davinsky, fotógrafo" loading="lazy" />
+      </div>
+      <div class="sobre-text reveal" style="transition-delay:0.15s">
+        <p class="section-label">El fotógrafo</p>
+        <h2 class="section-title">Una mirada que <em>equilibra estética y sensibilidad</em></h2>
+        <p>En el ámbito social, mi trabajo parte de una premisa clara: lo importante no es solo lo que ocurre, sino cómo se recuerda. A través de Davinsky Fotografía, construyo imágenes que no se quedan en lo evidente; busco la emoción real, los gestos sutiles, la atmósfera que define cada historia.</p>
+        <p>No trabajo desde la rigidez técnica, sino desde la intención: entiendo la luz como lenguaje, la composición como narrativa y a las personas como el eje central de cada imagen. Hay una búsqueda constante por crear fotografías que no solo se vean bien hoy, sino que mantengan valor con el tiempo.</p>
+        <p>En eventos sociales —especialmente bodas— me posiciono como alguien que acompaña, observa y traduce. El resultado no es un registro; es una colección de memorias con identidad, carácter, emoción y permanencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section id="testimonios">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Prueba social</p>
+        <h2 class="section-title">Lo que dicen<br>nuestros <em>clientes</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal" style="transition-delay:0.1s">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Las fotos de nuestra boda son exactamente lo que soñábamos. No solo captó los momentos — capturó cómo nos sentíamos. Cada vez que las veo, regreso a ese día.</p>
+          <p class="testi-author">Ana & Roberto</p>
+          <p class="testi-event">Boda · CDMX</p>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.2s">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Nunca había pensado en imprimir fotos hasta que recibí las impresiones al carbón. Son una obra de arte. Mi mamá las tiene en un lugar especial de la casa.</p>
+          <p class="testi-author">Claudia M.</p>
+          <p class="testi-event">Quinceaños · Polanco</p>
+        </div>
+        <div class="testi-card reveal" style="transition-delay:0.3s">
+          <div class="testi-quote">"</div>
+          <p class="testi-text">Lo que más valoré fue su discreción durante el bautizo. Estaba en todos lados sin que nadie lo notara — y el resultado fue simplemente perfecto.</p>
+          <p class="testi-author">Familia Herrera</p>
+          <p class="testi-event">Bautizo · Coyoacán</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta-final">
+    <div class="cta-bg-text">Memoria</div>
+    <div class="container reveal" style="position:relative;z-index:1;text-align:center">
+      <p class="section-label">Próximos pasos</p>
+      <h2 class="section-title">¿Listo para preservar<br>tu <em>historia para siempre</em>?</h2>
+      <p class="cta-sub">Agenda una cita para tu cobertura, restauración o consulta. Sin compromiso — exploramos juntos cómo conservar lo que más importa.</p>
+      <!-- REEMPLAZA EL href CON TU LINK DE CAL.COM O TU NÚMERO DE WHATSAPP -->
+      <a class="btn-primary" href="https://wa.me/521XXXXXXXXXX?text=Hola,%20me%20interesa%20agendar%20una%20cita%20con%20Davinsky%20Fotografía" target="_blank" rel="noopener">Agenda tu cita gratuita</a>
+      <p class="cta-microcopy">Sin compromiso · Respondo en menos de 24h · CDMX</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="https://res.cloudinary.com/dyosqqrp8/image/upload/v1777600833/LOGO_NUEVO_euhftf.png" alt="Davinsky Fotografía" />
+    <ul class="footer-links">
+      <li><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      <li><a href="https://facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+      <!-- Reemplaza con tus URLs reales de redes sociales -->
+    </ul>
+    <p class="footer-legal">© 2025 Davinsky Fotografía · Aviso de privacidad</p>
+  </footer>
+
+  <script>
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
